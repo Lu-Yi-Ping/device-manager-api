@@ -1,0 +1,32 @@
+### 查询列表
+GET http://localhost:8080/devices
+
+### 查询单个
+GET http://localhost:8080/devices/2
+
+### 新增
+POST http://localhost:8080/devices
+Content-Type: application/json
+
+{"name": "气压传感器", "status": "在线", "location": "6号车间"}
+
+### 修改
+PUT http://localhost:8080/devices/6
+Content-Type: application/json
+
+{"name": "气压传感器", "status": "离线", "location": "7号车间"}
+
+### 删除
+DELETE http://localhost:8080/devices/9
+
+### 分页
+GET http://localhost:8080/devices?page=2&size=3
+
+### 按名称搜索
+GET http://localhost:8080/devices?keyword=气压
+
+### 按状态筛选
+GET http://localhost:8080/devices?status=在线
+
+### 两个条件一起用
+GET http://localhost:8080/devices?keyword=传感&status=离线&size=2
