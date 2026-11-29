@@ -6,15 +6,13 @@ import com.example.device.entity.Device;
 import com.example.device.service.DeviceService;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/devices")
 public class DeviceController {
 
     private final DeviceService deviceService;
 
-    public DeviceController(DeviceService deviceService){
+    public DeviceController(DeviceService deviceService) {
         this.deviceService = deviceService;
     }
     @GetMapping
