@@ -10,4 +10,9 @@ public class GlobalExceptionHandler {
     public Result<Void> handleBusinessException(BusinessException e){
         return Result.error(e.getMessage());
     }
+    @ExceptionHandler(UnauthorizedException.class)
+    public Result<Void> handleUnauthorized(UnauthorizedException e) {
+        return new Result<>(401, e.getMessage(), null);
+    }
+
 }
