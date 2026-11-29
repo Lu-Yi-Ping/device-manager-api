@@ -55,3 +55,21 @@ Content-Type: application/json
 
 {"username": "admin", "password": "111111"}
 
+### 用户名为空
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{"username": "", "password": "123456"}
+
+### 密码太短
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{"username": "test1", "password": "123"}
+
+### 正常注册
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{"username": "test1", "password": "123456", "nickname": "测试"}
+

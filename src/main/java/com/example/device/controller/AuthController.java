@@ -4,6 +4,7 @@ import com.example.device.common.Result;
 import com.example.device.dto.LoginRequest;
 import com.example.device.dto.RegisterRequest;
 import com.example.device.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,12 +21,12 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public Result<Long> register(@RequestBody RegisterRequest req) {
+    public Result<Long> register(@Valid @RequestBody RegisterRequest req) {
         return Result.ok(userService.register(req));
     }
 
     @PostMapping("/login")
-    public Result<String> login(@RequestBody LoginRequest req) {
+    public Result<String> login(@Valid @RequestBody LoginRequest req) {
         return Result.ok(userService.login(req));
     }
 }

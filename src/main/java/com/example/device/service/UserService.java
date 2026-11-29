@@ -23,12 +23,7 @@ public class UserService {
     }
 
     public Long register(RegisterRequest req) {
-        if (req.getUsername() == null || req.getUsername().isBlank()) {
-            throw new BusinessException("用户名不能为空");
-        }
-        if (req.getPassword() == null || req.getPassword().length() < 6) {
-            throw new BusinessException("密码不能少于 6 位");
-        }
+
         if (userMapper.selectByUsername(req.getUsername()) != null) {
             throw new BusinessException("用户名已被注册");
         }
